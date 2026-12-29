@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.4in}
+\setlength{\oddsidemargin}{.05in}
+\setlength{\textheight}{9.1in}
+\setlength{\topmargin}{-.7in}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\ALG}{\mathrm{ALG}}
+\newcommand{\pos}[1]{(#1)_+}
+\title{Beyond two for online facility location\\with a known i.i.d.\ prior}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kaplan, Naori and Raz asked whether a competitive ratio of two is
+possible when demands are independent draws from a known distribution.
+We give a negative answer, even with a uniform opening fee and every
+point available as a facility. Partition the support into types of
+expected occupancy one. Opening a type center can never pay for itself
+in conditional expectation, even after seeing the current demand.
+Offline, however, each type seen at least seven times yields a profit.
+The expected number of such types is linear. On this family the ratio
+of optimal online to expected offline cost tends to
+$4/(7-1631/(120e))>2.00009$. A separate finite inequality, sufficient
+to rule out two, is proved in Lean.
+\end{abstract}
+
+\section{The question}
+We use the model of Kaplan, Naori and Raz~\cite{KNR}, \S5, and answer
+the final question of their \S7 (author version, pp.~19 and 23).
+The algorithm knows the metric, the common opening fee, the distribution
+and the horizon $n$. Starting with no facilities, it sees one demand
+at a time, can open sites anywhere in the metric, and must immediately
+assign the demand to an open site. Assignments are irrevocable. Sites
+persist and have no capacity limit. Cost is the sum of opening fees
+and connection distances. Demands are i.i.d.; private randomness is
+independent of the input. The comparison is $\E\ALG\le c\,\E\OPT$,
+not the mean of a samplewise ratio. There is no computational restriction.
+
+\begin{theorem}\label{thm}
+Put $D=8^7$. For every multiple $n$ of seven with $n\ge12D$ there is
+a finite instance on which every randomized online algorithm satisfies
+\[
+                 \E\ALG>\left(2+\frac{1}{4D}\right)\E\OPT .
+\]
+On the same family, as $n\to\infty$, the infimum of $\E\ALG/\E\OPT$
+over online algorithms tends to $4/(7-1631/(120e))$.
+\end{theorem}
+
+The subset sites in the lower bound of~\cite[Theorem 5.1]{KNR}
+let one offline facility serve an entire sample at half the distance
+between distinct demands. This yields a ratio tending to two from
+below. We keep those sites but introduce cheaper connections
+\emph{within} types. A second offline decision, which types to serve
+separately, creates a linear saving beyond the half-distance bound.
+It matters that the algorithm may open at the demand itself: those
+openings must be priced against both exact repeats and type repeats.
+
+\section{A metric with three kinds of sites}
+Write $X=[n]\times[n]$ for the leaves. The first coordinate of a leaf
+is its type. Add a hub $h_g$ for each type $g$, and a subset site $b_S$
+for each $S\subseteq X$ of size at most $n$. All these points, including
+the leaves, have the same opening fee $6$. Draw each request uniformly
+from $X$. The metric is symmetric with zero diagonal; for distinct
+points it is given by
+\[
+\begin{array}{ll}
+ x,y\in X & 2\text{ if of the same type, otherwise }4,\\
+ x,h_g & 1\text{ if }x\text{ has type }g,\text{ otherwise }4,\\
+ x,b_S & 2\text{ if }x\in S,\text{ otherwise }4,\\
+ h_g,b_S & 3,\\
+ h_g,h_{g'}\text{ or }b_S,b_T & 4.
+\end{array}
+\]
+Indeed a two-edge path between distinct points through a third point
+can violate a triangle inequality only if its lengths are $1,1$ or
+$1,2$ in some order. Two unit edges join leaves of one type through
+their hub. In the second case the common point must be a leaf, and
+the other endpoints are its hub and either another leaf of that type
+or a subset site. The two endpoints are at distance at most three.
+In particular a nonmember of $S$ cannot use another leaf of its type
+to reduce its distance to $b_S$ below four.
+
+The instance is fixed before any draws. Its size is
+$N=n^2+n+\sum_{j=0}^n {n^2\choose j}$; we do not need a polynomial
+bound in the horizon. With incidence vectors, each distance is
+available by comparing labels and testing membership (at most
+$O(n^2)$ bit operations). An explicit matrix can be generated in
+$O(N^2 n^2)$ bit operations by enumerating subsets of each size.
+Dividing all prices and distances by six gives the unit-fee convention.
+
+\section{Every online purchase has a bounded return}
+Use four per request as a reference cost. Give a purchase of site $a$
+at time $i$ credit $s(a,x)=4-d(a,x)$ for \emph{every} request $x$
+at times $i$ through $n$, whether served by $a$ or not.
+These credits are nonnegative. Each actual connection discount from
+four is covered by the credit of the serving facility, so for every
+realization
+\[
+ \ALG\ \ge\ 4n+\sum_{(i,a)\ {\rm purchased}}
+                  \left(6-\sum_{j=i}^n s(a,X_j)\right).
+\]
+A purchase before the first request may be charged in round one.
+
+\begin{lemma}\label{ret}
+Every online algorithm has expected cost at least $4n$.
+\end{lemma}
+\begin{proof}
+Condition on the random tape and demands through round $i$, including
+the current request. The purchases in round $i$ are now fixed.
+For each one the following table gives the largest current credit
+and the total credit over the support for one future draw:
+\[
+\begin{array}{lcc}
+a & \max_x s(a,x) & \sum_{x\in X}s(a,x)\\ \hline
+\text{leaf} & 4 & 4+2(n-1)\\
+\text{hub} & 3 & 3n\\
+\text{subset site} & 2\ \text{(upper bound)} & 2|S|\le 2n .
+\end{array}
+\]
+The last column is divided by $n^2$ and multiplied by at most $n-1$.
+For a leaf this adds $2-2/n^2$ to four; for a hub it adds at most
+three to three, and for a subset site at most two to two. Thus each
+conditional expected credit is at most six. Summing over rounds and
+taking expectations proves the claim. No independence of different
+purchases is needed.
+\end{proof}
+Conversely, opening the first leaf and using it throughout costs at
+most $6+4(n-1)=4n+2$. Thus the online cost per request tends to four.
+
+\section{Offline selection by occupancy}
+Let $K_g$ count requests of type $g$, with multiplicity, and set
+$H=\#\{g:K_g\ge7\}$. Open the subset site indexed by the distinct
+realized leaves and a hub for every type counted in $H$. Route those
+types to their hubs and all others to the subset site. This plan costs
+\begin{equation}\label{route}
+    6+2n-\sum_g\pos{K_g-6}\ \le\ 6+2n-H.
+\end{equation}
+In contrast, even after the sixth occurrence of a type, the remaining
+draws are independent, and past assignments cannot be transferred to
+a new hub. This is the difference between the two cost estimates.
+
+\begin{lemma}\label{hits}
+If $n=7k$ and $k\ge1$, then $\E H\ge n/8^7$.
+\end{lemma}
+\begin{proof}
+For a fixed type let $P_{t,r}$ be the probability of at least $r$
+occurrences among the first $t$ draws. For $t<n$,
+\[
+ n(P_{t+1,r+1}-P_{t,r+1})=P_{t,r}-P_{t,r+1}.
+\]
+Only an arrival when the count is exactly $r$ contributes. Sum this
+identity over $k$ successive rounds starting after $t$.
+Monotonicity in time gives, when $t+k\le n$,
+\[
+ (n+k)P_{t+k,r+1}\ \ge\ kP_{t,r}+nP_{t,r+1}.
+\]
+Hence $P_{(r+1)k,r+1}\ge P_{rk,r}/8$ for $0\le r<7$.
+Start from $P_{0,0}=1$ and sum the resulting marginal probabilities
+over the $n$ types. Their occupancies need not be independent.
+\end{proof}
+
+\paragraph{Finite separation.}
+For $n\ge12D$, \eqref{route} and Lemma~\ref{hits} imply
+$\E\OPT\le 2n-n/(2D)$. Multiplication by $2+1/(4D)$ gives strictly
+less than $4n$. Lemma~\ref{ret} proves the first assertion of
+Theorem~\ref{thm}.
+
+\paragraph{Limit on this family.}
+Let $C_x$ count exact occurrences of leaf $x$. Relative to charging
+two per request, a subset site offers no positive discount, a hub
+offers one per request of its type, and a leaf offers two only on
+exact matches. Subtract each site's opening fee before summing the
+positive parts. Even allowing the same request to count at several
+sites gives
+\[
+ \OPT\ge 2n-\sum_g\pos{K_g-6}-2\sum_{x\in X}\pos{C_x-3}.
+\]
+The expected last sum, without the factor two, is at most
+$\sum_x\E{C_x\choose4}=n^2{n\choose4}n^{-8}=O(n^{-2})$, by counting
+quadruples. This and \eqref{route} determine $\E\OPT$ up to $O(1)$.
+
+For $K\sim{\rm Bin}(n,1/n)$,
+\[
+ \E\pos{K-6}=-5+\sum_{j=0}^5(6-j)\Pr(K=j)
+ \longrightarrow -5+\frac1e\sum_{j=0}^5\frac{6-j}{j!}
+ =-5+\frac{1631}{120e}.
+\]
+Here $\E K=1$ and each fixed probability converges by the binomial
+formula. Thus $\E\OPT/n\to7-1631/(120e)$. The two online bounds
+give the claimed limit. For example, substituting the upper bound
+$e<\sum_{j=0}^{12}1/j!+2/13!$ gives a ratio greater than
+$22569063316/11283997123>2.00009$; the tail estimate follows by a
+geometric series. This completes the proof of Theorem~\ref{thm}.
+\hfill$\square$
+
+\section{Consequences and verification}
+Conditionally on the sampled multiset, the order is uniform. A
+random-order algorithm guaranteed a factor of two on every fixed
+multiset would therefore give the same guarantee in expectation here,
+even by ignoring the prior. This is impossible. The argument does
+not provide a lower bound against an algorithm told the realized
+multiset in advance, nor determine the best ratio in either model.
+
+Huang and Jiang~\cite{HJ} obtain a random-order upper bound below
+$2.42$; their stronger-than-two lower bounds on particular decision
+rules do not cover unrestricted purchases. Peng and Tang~\cite{PT}
+obtain a lower bound approaching three for prescribed candidates
+or for nonuniform full-space costs. Excluding the demand leaves as
+sites or charging extra to open them would not answer the uniform
+full-space question. Our construction instead makes a leaf purchase
+nearly break even, as the first row of the table shows.
+
+\paragraph{Kernel checks.}
+In \texttt{Key.lean}, \texttt{Atlas.metric} checks the table.
+\texttt{fresh} swaps one future coordinate with an extra independent
+leaf in the finite sum over streams. \texttt{budget}, \texttt{purchase}
+and \texttt{online} give the credit inequality. \texttt{Adapted}
+restricts openings to depend only on the prefix; \texttt{Covered}
+merely requires a purchased site at distance at most the billed
+amount. Even allowing the choice among available sites to depend on
+the future cannot invalidate this lower bound.
+\texttt{recurrence}, \texttt{block} and \texttt{frequent} count streams
+without division. \texttt{feasible}, \texttt{offline} and
+\texttt{offlineTotal} check the comparator. \texttt{optimal} proves
+attainment and minimality, and \texttt{randomized} proves the strict
+finite inequality for every finite mixture with nonnegative real
+weights summing to one, clearing the common stream count.
+
+For an arbitrary independent random tape, fixing it induces a
+deterministic policy. The horizon, observation alphabet, sites and
+actions are finite, so there are only finitely many different policy
+tables. Grouping tapes by table gives exactly such a mixture. This
+interpretation, the limit and the random-order consequence are paper
+arguments. Use \texttt{sh verify.sh} with Lean 4.36.0 and a prebuilt
+Mathlib on \texttt{LEAN\_PATH}.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{KNR}
+H.~Kaplan, D.~Naori and D.~Raz.
+\href{https://doi.org/10.1137/1.9781611977554.ch56}{Almost Tight Bounds
+for Online Facility Location in the Random-Order Model}.
+SODA 2023, pp.~1523--1544.
+Author version: \href{https://arxiv.org/pdf/2207.08783v2\#page=19}{\S5,
+Theorem 5.1} and
+\href{https://arxiv.org/pdf/2207.08783v2\#page=23}{\S7, final question}.
+\bibitem{HJ}
+Y.~Huang and S.~H.-C.~Jiang.
+\href{https://arxiv.org/abs/2607.10564}{The Power of Arrival Times in
+Random-Order Online Facility Location}. arXiv:2607.10564, 2026, \S\S1, 5.
+\bibitem{PT}
+B.~Peng and Z.~G.~Tang.
+\href{https://arxiv.org/abs/2607.22496}{Random-Order Online Facility
+Location Beyond Uniform Opening Costs}. arXiv:2607.22496, 2026, \S5.
+\end{thebibliography}
+\end{document}

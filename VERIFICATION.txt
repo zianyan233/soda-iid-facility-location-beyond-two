@@ -1,0 +1,21 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Atlas.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.purchase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.online' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.frequent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.offline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.offlineTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.randomized' depends on axioms: [propext, Classical.choice, Quot.sound]
+n 1 sites 4 ordered triples 64 passed
+n 2 sites 17 ordered triples 4913 passed
+n 3 sites 142 ordered triples 2863288 passed
+Strict rational lower estimate for the limiting ratio: 22569063316/11283997123
+exit=0

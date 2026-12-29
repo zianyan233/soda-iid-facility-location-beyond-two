@@ -1,0 +1,36 @@
+{
+  "title": "Beyond two for online facility location with a known i.i.d. prior",
+  "status": "preprint",
+  "date": "2026-12-29",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "Lean 4.36.0 + Mathlib, 14 standard-axiom reports. Atlas.metric, online, frequent, feasible, offlineTotal, optimal and randomized cover the finite construction, stream counting and strict comparison with the offline minimum. The random-tape interpretation, asymptotic evaluation and random-order corollary are on paper. Independent finite metric checks and rational arithmetic in check.py.",
+  "problemSources": [
+    {
+      "label": "Haim Kaplan, David Naori and Danny Raz, SODA 2023, pp. 1523–1544",
+      "url": "https://doi.org/10.1137/1.9781611977554.ch56"
+    },
+    {
+      "label": "Author version §7, p. 23, final question",
+      "url": "https://arxiv.org/pdf/2207.08783v2#page=23"
+    },
+    {
+      "label": "Model and Theorem 5.1, p. 19",
+      "url": "https://arxiv.org/pdf/2207.08783v2#page=19"
+    },
+    {
+      "label": "Huang and Jiang, random-order upper bound and restricted lower bounds",
+      "url": "https://arxiv.org/abs/2607.10564"
+    },
+    {
+      "label": "Peng and Tang, different candidate-set and opening-cost models",
+      "url": "https://arxiv.org/abs/2607.22496"
+    }
+  ],
+  "scope": "[Kaplan–Naori–Raz, SODA 2023, §7, final question](https://arxiv.org/pdf/2207.08783v2#page=23). No randomized algorithm attains two in expected cost even with the prior and horizon known, uniform fees and every point available. Lean proves a strict finite gap for mixtures of causal policies. The family-specific limiting ratio above 2.00009 and the transfer to random order are paper results. The optimal universal ratio is not determined."
+}
