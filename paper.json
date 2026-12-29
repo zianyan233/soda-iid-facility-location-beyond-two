@@ -32,5 +32,7 @@
       "url": "https://arxiv.org/abs/2607.22496"
     }
   ],
-  "scope": "[Kaplan–Naori–Raz, SODA 2023, §7, final question](https://arxiv.org/pdf/2207.08783v2#page=23). No randomized algorithm attains two in expected cost even with the prior and horizon known, uniform fees and every point available. Lean proves a strict finite gap for mixtures of causal policies. The family-specific limiting ratio above 2.00009 and the transfer to random order are paper results. The optimal universal ratio is not determined."
+  "scope": "[Kaplan–Naori–Raz, SODA 2023, §7, final question](https://arxiv.org/pdf/2207.08783v2#page=23). No randomized algorithm attains two in expected cost even with the prior and horizon known, uniform fees and every point available. Lean proves a strict finite gap for mixtures of causal policies. The family-specific limiting ratio above 2.00009 and the transfer to random order are paper results. The optimal universal ratio is not determined.",
+  "doi": "10.5281/zenodo.25741780",
+  "zenodoDoi": "10.5281/zenodo.25741780"
 }
